@@ -1,0 +1,28 @@
+/*
+ * cool.it: shared Kaeya workspace background
+ * Loaded by the optional Custom CSS and JS Loader extension.
+ *
+ * Run configure-background.ps1 once to generate kaeya-local-path.css,
+ * which supplies the bundled image as a data: URL.
+ */
+
+:root {
+  --coolit-image-opacity: 0.10;
+}
+
+/* A faint click-through layer over the editor area, so opaque surfaces can't hide it. */
+.monaco-workbench .part.editor::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  pointer-events: none;
+  background: var(--coolit-image-url, none) right bottom / cover no-repeat;
+  opacity: var(--coolit-image-opacity);
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .monaco-workbench .part.editor::after {
+    display: none;
+  }
+}
