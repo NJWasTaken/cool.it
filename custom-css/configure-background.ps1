@@ -1,4 +1,4 @@
-# Generate the local image URL stylesheet for the Kaeya workspace background.
+# Generate the local image URL stylesheet and print exact VS Code import paths.
 # Run from the repository root:
 #   powershell -ExecutionPolicy Bypass -File .\custom-css\configure-background.ps1
 
@@ -17,7 +17,22 @@ $css = @"
 "@
 
 Set-Content -LiteralPath $outputPath -Value $css -Encoding UTF8
-Write-Host "Generated: $outputPath" -ForegroundColor Green
-Write-Host "Image:     $imageUri"
+
+$sharedCss = ([System.Uri]::new((Resolve-Path (Join-Path $PSScriptRoot "kaeya-background.css")).Path)).AbsoluteUri
+$localCss = ([System.Uri]::new((Resolve-Path $outputPath).Path)).AbsoluteUri
+$profileCss = ([System.Uri]::new((Resolve-Path (Join-Path $PSScriptRoot "profiles\midnight.css")).Path)).AbsoluteUri
+
 Write-Host ""
-Write-Host "Add custom-css/kaeya-local-path.css to vscode_custom_css.imports."
+Write-Host "Generated local image URL stylesheet:" -ForegroundColor Green
+Write-Host "  $outputPath"
+Write-Host ""
+Write-Host "Paste this setting into VS Code User Settings (JSON):" -ForegroundColor Cyan
+Write-Host @"
+"vscode_custom_css.imports": [
+  "$sharedCss",
+  "$localCss",
+  "$profileCss"
+]
+"@
+Write-Host ""
+Write-Host "For Royal or Frost, replace the final profile URL with profiles/royal.css or profiles/frost.css."
