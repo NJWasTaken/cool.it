@@ -1,7 +1,9 @@
 /*
  * cool.it — shared Kaeya workspace background
  * Loaded by the optional Custom CSS and JS Loader extension.
- * Keep this file and the backgrounds/ directory together in the repository.
+ *
+ * Run configure-background.ps1 once to generate kaeya-local-path.css.
+ * That generated file supplies an absolute file:// URL for the bundled image.
  */
 
 :root {
@@ -15,24 +17,30 @@ body {
   background: transparent !important;
 }
 
+/*
+ * Keep the artwork in front of the document canvas but behind the workbench.
+ * A negative z-index puts it behind VS Code's opaque page background.
+ */
 body::before {
   content: "";
   position: fixed;
   inset: 0;
-  z-index: -1;
+  z-index: 0;
   pointer-events: none;
-  background-image: url("../backgrounds/kaeya.webp");
+  background-image: var(--coolit-image-url, none);
   background-position: center center;
   background-repeat: no-repeat;
   background-size: cover;
   opacity: var(--coolit-image-opacity);
 }
 
-/* Let the image show through while preserving the theme's own palette. */
 .monaco-workbench {
+  position: relative;
+  z-index: 1;
   background: transparent !important;
 }
 
+/* Let the image show through while preserving the active theme's palette. */
 .monaco-workbench .part.sidebar,
 .monaco-workbench .part.panel,
 .monaco-workbench .part.auxiliarybar,
@@ -56,6 +64,7 @@ body::before {
   ) !important;
 }
 
+/* Remove opaque editor canvases so the translucent editor surface can work. */
 .monaco-editor,
 .monaco-editor .overflow-guard,
 .monaco-editor .monaco-editor-background,
@@ -64,7 +73,7 @@ body::before {
   background-color: transparent !important;
 }
 
-/* Keep popups legible and intentionally opaque. */
+/* Keep interactive popups legible over the artwork. */
 .monaco-workbench .context-view .monaco-menu,
 .monaco-workbench .quick-input-widget,
 .monaco-workbench .suggest-widget,
@@ -75,7 +84,7 @@ body::before {
   backdrop-filter: blur(14px);
 }
 
-/* Respect reduced-motion preferences; this stylesheet adds no animation. */
+/* Respect reduced-transparency preferences. */
 @media (prefers-reduced-transparency: reduce) {
   :root {
     --coolit-image-opacity: 0.08;
