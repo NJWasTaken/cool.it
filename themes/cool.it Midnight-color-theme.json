@@ -104,7 +104,34 @@
     "scrollbarSlider.background": "#365b8166",
     "scrollbarSlider.hoverBackground": "#7985bf88",
     "scrollbarSlider.activeBackground": "#7985bf",
-    "minimap.selectionHighlight": "#7985bf66"
+    "minimap.selectionHighlight": "#7985bf66",
+
+    "menubar.selectionBackground": "#365b81",
+    "menubar.selectionForeground": "#ffffff",
+    "menubar.selectionBorder": "#7985bf",
+
+    "menu.background": "#132333",
+    "menu.foreground": "#d4c9ca",
+    "menu.selectionBackground": "#365b81",
+    "menu.selectionForeground": "#ffffff",
+    "menu.border": "#2c435d",
+
+    "panelTitle.activeBorder": "#7985bf",
+    "panelTitle.activeForeground": "#d4c9ca",
+    "panelTitle.inactiveForeground": "#7985bf",
+
+    "panelSectionHeader.background": "#1c3245",
+    "panelSectionHeader.foreground": "#d4c9ca",
+
+    "editorGroupHeader.tabsBackground": "#132333",
+    "editorGroupHeader.tabsBorder": "#0f1d2a",
+
+    "toolbar.hoverBackground": "#365b8188",
+    "toolbar.activeBackground": "#365b81",
+
+    "commandCenter.background": "#132333",
+    "commandCenter.foreground": "#d4c9ca",
+    "commandCenter.border": "#365b81"
   },
   "semanticTokenColors": {
     "keyword": "#7985bf",
