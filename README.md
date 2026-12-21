@@ -84,6 +84,21 @@ Then load the folder as a development extension, or package it with `vsce`.
 
 ---
 
+
+## Optional Kaeya workspace background
+
+Want Kaeya's artwork behind the editor? The repository includes an optional translucent workspace background with three opacity presets:
+
+| Theme | Profile | Image opacity |
+| --- | --- | ---: |
+| Midnight | `custom-css/profiles/midnight.css` | 20% |
+| Royal | `custom-css/profiles/royal.css` | 34% |
+| Frost | `custom-css/profiles/frost.css` | 48% |
+
+This uses the third-party [Custom CSS and JS Loader](https://marketplace.visualstudio.com/items?itemName=be5invis.vscode-custom-css), because VS Code colour themes cannot set background images. It is an unsupported workaround that patches VS Code's installed workbench files and may need to be re-enabled after updates. The normal colour themes do not depend on it.
+
+**Setup and removal instructions:** [custom-css/README.md](./custom-css/README.md).
+
 ## Color notes
 
 | Role | Midnight | Royal | Frost |
