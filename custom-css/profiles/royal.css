@@ -1,0 +1,6 @@
+/* cool.it Royal — balanced image visibility and blue-tinted surfaces. */
+:root {
+  --coolit-image-opacity: 0.34;
+  --coolit-surface-alpha: 91%;
+  --coolit-editor-alpha: 89%;
+}
