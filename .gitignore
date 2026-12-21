@@ -1,3 +1,6 @@
 node_modules
 *.vsix
 .env
+
+# Machine-specific generated absolute path for the optional VS Code background
+custom-css/kaeya-local-path.css
