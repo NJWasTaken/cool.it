@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="docs/banner.svg" alt="cool.it — Kaeya Theme for Visual Studio Code" width="100%" />
-</p>
-
 <h1 align="center">cool.it</h1>
 
 <p align="center">
@@ -86,19 +82,11 @@ Open this folder in VS Code to run the extension in an Extension Development Hos
 ---
 
 
-## Optional Kaeya workspace background (repository setup)
+## Kaeya background
 
-The published extension includes a built-in Kaeya background command. For a separate, repository-level CSS-loader setup instead, the repository also includes an optional faint artwork overlay with three opacity presets:
+Run **cool.it: Enable Kaeya Background** from the Command Palette, then reload. Adjust `coolit.backgroundOpacity` and run Enable again to apply it.
 
-| Theme | Profile | Image opacity |
-| --- | --- | ---: |
-| Midnight | `custom-css/profiles/midnight.css` | 10% |
-| Royal | `custom-css/profiles/royal.css` | 14% |
-| Frost | `custom-css/profiles/frost.css` | 18% |
-
-This alternative uses the third-party [Custom CSS and JS Loader](https://marketplace.visualstudio.com/items?itemName=be5invis.vscode-custom-css), because VS Code colour themes cannot set background images. It is an unsupported workaround that patches VS Code's installed workbench files and may need to be re-enabled after updates. It is separate from the published extension's built-in background command; the normal colour themes do not depend on either background option.
-
-**Setup and removal instructions:** [custom-css/README.md](./custom-css/README.md).
+This edits VS Code's `workbench.html`, so VS Code may warn that the installation is corrupt. Run Enable again after VS Code updates, and run **Disable Kaeya Background** before uninstalling.
 
 ## Color notes
 
@@ -119,5 +107,5 @@ This alternative uses the third-party [Custom CSS and JS Loader](https://marketp
 ---
 
 <p align="center">
-  <sub>cool.it · Kaeya-inspired coding ambience</sub>
+  <sub>cool.it · Freeze!</sub>
 </p>

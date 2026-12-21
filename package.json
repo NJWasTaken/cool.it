@@ -2,8 +2,8 @@
   "name": "cool-it",
   "displayName": "cool.it — Kaeya Theme",
   "description": "A cool, icy theme collection for Visual Studio Code inspired by Kaeya.",
-  "version": "1.4.0",
-  "publisher": "cool-it",
+  "version": "1.5.0",
+  "publisher": "noeljose",
   "engines": {
     "vscode": "^1.74.0"
   },
@@ -32,11 +32,35 @@
         "uiTheme": "vs",
         "path": "./themes/cool.it Frost-color-theme.json"
       }
-    ]
+    ],
+    "commands": [
+      {
+        "command": "coolit.enableBackground",
+        "title": "Enable Kaeya Background",
+        "category": "cool.it"
+      },
+      {
+        "command": "coolit.disableBackground",
+        "title": "Disable Kaeya Background",
+        "category": "cool.it"
+      }
+    ],
+    "configuration": {
+      "title": "cool.it",
+      "properties": {
+        "coolit.backgroundOpacity": {
+          "type": "number",
+          "default": 0.12,
+          "minimum": 0,
+          "maximum": 0.5,
+          "description": "Kaeya artwork opacity. Run Enable Kaeya Background again after changing it."
+        }
+      }
+    }
   },
   "repository": {
     "type": "git",
-    "url": ""
+    "url": "https://github.com/NJWasTaken/cool.it"
   },
   "keywords": [
     "kaeya",
@@ -76,14 +100,14 @@
   ],
   "author": "cool.it",
   "license": "MIT",
-  "bugs": {
-    "url": ""
-  },
-  "homepage": "",
   "badges": [
     {
       "url": "https://img.shields.io/badge/theme-cool.it-365b81",
       "description": "cool.it — Kaeya Theme"
     }
+  ],
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
   ]
 }
