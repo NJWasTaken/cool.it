@@ -1,0 +1,85 @@
+/*
+ * cool.it — shared Kaeya workspace background
+ * Loaded by the optional Custom CSS and JS Loader extension.
+ * Keep this file and the backgrounds/ directory together in the repository.
+ */
+
+:root {
+  --coolit-image-opacity: 0.24;
+  --coolit-surface-alpha: 94%;
+  --coolit-editor-alpha: 92%;
+}
+
+html,
+body {
+  background: transparent !important;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("../backgrounds/kaeya.webp");
+  background-position: center center;
+  background-repeat: no-repeat;
+  background-size: cover;
+  opacity: var(--coolit-image-opacity);
+}
+
+/* Let the image show through while preserving the theme's own palette. */
+.monaco-workbench {
+  background: transparent !important;
+}
+
+.monaco-workbench .part.sidebar,
+.monaco-workbench .part.panel,
+.monaco-workbench .part.auxiliarybar,
+.monaco-workbench .part.titlebar,
+.monaco-workbench .part.statusbar,
+.monaco-workbench .part.activitybar {
+  background-color: color-mix(
+    in srgb,
+    var(--vscode-sideBar-background, var(--vscode-editor-background)) var(--coolit-surface-alpha),
+    transparent
+  ) !important;
+}
+
+.monaco-workbench .part.editor,
+.monaco-workbench .editor-group-container,
+.monaco-workbench .editor-group-container > .title {
+  background-color: color-mix(
+    in srgb,
+    var(--vscode-editor-background) var(--coolit-editor-alpha),
+    transparent
+  ) !important;
+}
+
+.monaco-editor,
+.monaco-editor .overflow-guard,
+.monaco-editor .monaco-editor-background,
+.monaco-editor .margin,
+.monaco-editor .monaco-scrollable-element {
+  background-color: transparent !important;
+}
+
+/* Keep popups legible and intentionally opaque. */
+.monaco-workbench .context-view .monaco-menu,
+.monaco-workbench .quick-input-widget,
+.monaco-workbench .suggest-widget,
+.monaco-workbench .parameter-hints-widget,
+.monaco-workbench .monaco-hover,
+.monaco-workbench .notifications-list-container,
+.monaco-workbench .monaco-dialog-box {
+  backdrop-filter: blur(14px);
+}
+
+/* Respect reduced-motion preferences; this stylesheet adds no animation. */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --coolit-image-opacity: 0.08;
+    --coolit-surface-alpha: 98%;
+    --coolit-editor-alpha: 98%;
+  }
+}
