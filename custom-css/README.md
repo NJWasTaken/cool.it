@@ -1,68 +1,73 @@
 # Optional Kaeya workspace background
 
-The VS Code theme JSON format cannot set a desktop/workbench background image. This optional CSS layer uses the third-party **Custom CSS and JS Loader** extension to display the bundled Kaeya artwork behind translucent workbench surfaces.
+The VS Code colour-theme JSON format cannot set a workbench background image. This optional CSS layer uses the third-party **Custom CSS and JS Loader** extension to display the bundled Kaeya artwork behind translucent workbench surfaces.
 
-> **Important:** This is an unsupported VS Code customization. It modifies VS Code's installed workbench resources, can be reset by VS Code updates, and may require re-enabling after updates. Use it only if you're comfortable with that trade-off. The regular cool.it colour themes work without it.
+> **Important:** This is an unsupported VS Code customization. It patches VS Code's installed workbench resources, can trigger the "installation appears to be corrupt" warning, and may need to be re-enabled after VS Code updates. The normal cool.it colour themes work without it. Only use the loader if you accept those trade-offs.
 
 ## 1. Install the loader
 
-Install **Custom CSS and JS Loader** by be5invis:
-https://marketplace.visualstudio.com/items?itemName=be5invis.vscode-custom-css
+Install [Custom CSS and JS Loader by be5invis](https://marketplace.visualstudio.com/items?itemName=be5invis.vscode-custom-css).
 
-## 2. Choose one profile
+Make sure it is installed and enabled in the VS Code window where you want the background (including the Extension Development Host if you are testing there).
 
-Use the shared stylesheet plus exactly one profile:
+## 2. Generate the correct image path
 
-| Theme | Profile | Image opacity |
+The CSS loader injects styles into VS Code's workbench. Relative CSS image URLs are not reliably resolved relative to the repository, so generate a local absolute file URL.
+
+Open a PowerShell terminal at the repository root and run:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\custom-css\configure-background.ps1
+```
+
+This creates `custom-css/kaeya-local-path.css`. It is a machine-local generated file and is intentionally ignored by Git.
+
+If PowerShell blocks the script, the command above bypasses the process-level execution policy only for this invocation; it does not change your permanent policy.
+
+## 3. Add the stylesheet imports
+
+Open **Preferences: Open User Settings (JSON)** in the same VS Code window. Add these entries to your existing settings (preserve other settings and existing imports):
+
+```json
+"vscode_custom_css.imports": [
+  "file:///ABSOLUTE/PATH/TO/cool.it/custom-css/kaeya-background.css",
+  "file:///ABSOLUTE/PATH/TO/cool.it/custom-css/kaeya-local-path.css",
+  "file:///ABSOLUTE/PATH/TO/cool.it/custom-css/profiles/midnight.css"
+]
+```
+
+Replace `file:///ABSOLUTE/PATH/TO/` with the actual absolute file URLs for your clone. Use forward slashes. The generated local-path stylesheet must be imported after `kaeya-background.css` and before the selected profile.
+
+## 4. Enable the loader
+
+1. Open the Command Palette (`Ctrl+Shift+P`).
+2. Run **Enable Custom CSS and JS** (the command is contributed by the loader; it is not prefixed with `Developer:`).
+3. Approve the restart/patch prompt.
+4. Restart VS Code.
+
+The loader may need permission to modify files under the VS Code installation directory. Running VS Code elevated may be required on Windows. The loader can cause VS Code's integrity check to show a corruption warning because the workbench files have been modified; that is a consequence of this unsupported approach, not proof that the theme JSON is broken.
+
+## 5. Choose a darkness profile
+
+Import exactly one profile as the third stylesheet:
+
+| Theme | Profile | Artwork opacity |
 | --- | --- | ---: |
 | cool.it — Midnight | `profiles/midnight.css` | 20% |
 | cool.it — Royal | `profiles/royal.css` | 34% |
 | cool.it — Frost | `profiles/frost.css` | 48% |
 
-The profiles intentionally use different surface transparency too, so the background stays atmospheric instead of competing with code.
+The profiles also tune panel/editor opacity to keep text readable. To adjust the artwork strength, edit `--coolit-image-opacity` in the selected profile (0 = hidden, 1 = fully visible). Higher surface-alpha percentages make the UI more opaque and the image less visible.
 
-## 3. Add the stylesheet paths to VS Code settings
+After changing CSS, run **Reload Custom CSS and JS** if the loader exposes it, or restart VS Code.
 
-Open **Preferences: Open User Settings (JSON)**. Add the following setting, replacing the example path with the absolute path to this cloned repository. Keep any other settings already in the file.
+## Troubleshooting
 
-Windows example:
+- **Loader says active but no image appears:** Confirm `kaeya-local-path.css` exists and is listed in `vscode_custom_css.imports`. Run the PowerShell setup script again if the repository moved.
+- **Only some surfaces show the artwork:** VS Code changes workbench markup between releases. Some views may need additional selectors; the standard theme colours remain usable.
+- **VS Code update resets the customization:** Re-enable the loader after the update. You may need to rerun its enable command.
+- **Corruption warning:** Expected with a workbench-patching extension. It indicates modified installation files. To restore the original workbench, use the loader's **Disable Custom CSS and JS** command, then restart. Do not manually delete VS Code installation files.
 
-```json
-"vscode_custom_css.imports": [
-  "file:///C:/Users/YourName/Projects/cool.it/custom-css/kaeya-background.css",
-  "file:///C:/Users/YourName/Projects/cool.it/custom-css/profiles/midnight.css"
-]
-```
+## Remove the background
 
-Use the matching profile file for Royal or Frost. Paths must be absolute file URLs; use forward slashes.
-
-## 4. Enable the custom CSS
-
-1. Run **Developer: Enable/Disable Custom CSS and JS** from the Command Palette.
-2. Approve the prompt if VS Code asks to restart.
-3. Restart VS Code.
-4. If VS Code reports that it cannot patch its installation, close VS Code and repeat the enable step with the permissions required by your operating system.
-
-The loader may require elevated permissions to modify VS Code's application files. This is expected for this workaround, but only grant permissions if you trust the extension and understand the risk.
-
-## 5. Adjust the opacity
-
-Edit the chosen profile file. The main control is:
-
-```css
---coolit-image-opacity: 0.34;
-```
-
-Values range from `0` (hidden) to `1` (fully visible). The two surface controls determine how much of the theme's normal panel/editor colour remains over the image:
-
-- `--coolit-surface-alpha`
-- `--coolit-editor-alpha`
-
-Higher percentages make the UI more opaque and the image subtler. Lower percentages reveal more artwork. Reload/restart VS Code after editing.
-
-## Troubleshooting / removal
-
-- If the image does not appear, check that the repository folder has not moved and both file URLs point to the correct files.
-- If VS Code updates, the loader may need to be enabled again.
-- To remove the customization, delete the `vscode_custom_css.imports` setting and run **Developer: Enable/Disable Custom CSS and JS** again to restore the workbench.
-- The standard theme colours remain available even when the custom CSS loader is disabled.
+Remove the three entries from `vscode_custom_css.imports`, run **Disable Custom CSS and JS**, and restart VS Code. The regular cool.it colour themes do not depend on this customization.
