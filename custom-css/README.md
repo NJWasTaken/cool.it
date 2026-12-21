@@ -1,6 +1,6 @@
 # Optional Kaeya workspace background
 
-The VS Code colour-theme JSON format cannot set a workbench background image. This optional CSS layer uses the third-party **Custom CSS and JS Loader** extension to display the bundled Kaeya artwork behind translucent workbench surfaces.
+The VS Code colour-theme JSON format cannot set a workbench background image. This optional CSS layer uses the third-party **Custom CSS and JS Loader** extension to display the bundled Kaeya artwork faintly over the editor area.
 
 > **Important:** This is an unsupported VS Code customization. It patches VS Code's installed workbench resources, can trigger the "installation appears to be corrupt" warning, and may need to be re-enabled after VS Code updates. The normal cool.it colour themes work without it. Only use the loader if you accept those trade-offs.
 
@@ -12,7 +12,7 @@ Make sure it is installed and enabled in the VS Code window where you want the b
 
 ## 2. Generate the correct image path
 
-The CSS loader injects styles into VS Code's workbench. Relative CSS image URLs are not reliably resolved relative to the repository, so generate a local absolute file URL.
+VS Code blocks `file://` images inside the workbench, so the script embeds the image as a `data:` URL.
 
 Open a PowerShell terminal at the repository root and run:
 
@@ -53,18 +53,17 @@ Import exactly one profile as the third stylesheet:
 
 | Theme | Profile | Artwork opacity |
 | --- | --- | ---: |
-| cool.it — Midnight | `profiles/midnight.css` | 20% |
-| cool.it — Royal | `profiles/royal.css` | 34% |
-| cool.it — Frost | `profiles/frost.css` | 48% |
+| cool.it — Midnight | `profiles/midnight.css` | 10% |
+| cool.it — Royal | `profiles/royal.css` | 14% |
+| cool.it — Frost | `profiles/frost.css` | 18% |
 
-The profiles also tune panel/editor opacity to keep text readable. To adjust the artwork strength, edit `--coolit-image-opacity` in the selected profile (0 = hidden, 1 = fully visible). Higher surface-alpha percentages make the UI more opaque and the image less visible.
+
 
 After changing CSS, run **Reload Custom CSS and JS** if the loader exposes it, or restart VS Code.
 
 ## Troubleshooting
 
 - **Loader says active but no image appears:** Confirm `kaeya-local-path.css` exists and is listed in `vscode_custom_css.imports`. Run the PowerShell setup script again if the repository moved.
-- **Only some surfaces show the artwork:** VS Code changes workbench markup between releases. Some views may need additional selectors; the standard theme colours remain usable.
 - **VS Code update resets the customization:** Re-enable the loader after the update. You may need to rerun its enable command.
 - **Corruption warning:** Expected with a workbench-patching extension. It indicates modified installation files. To restore the original workbench, use the loader's **Disable Custom CSS and JS** command, then restart. Do not manually delete VS Code installation files.
 

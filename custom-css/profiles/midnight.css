@@ -1,6 +1,4 @@
-/* cool.it Midnight — subdued image, darkest glass surfaces. */
+/* cool.it Midnight */
 :root {
-  --coolit-image-opacity: 0.20;
-  --coolit-surface-alpha: 96%;
-  --coolit-editor-alpha: 95%;
+  --coolit-image-opacity: 0.10;
 }

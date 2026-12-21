@@ -1,6 +1,4 @@
-/* cool.it Frost — brightest image treatment with lighter glass surfaces. */
+/* cool.it Frost */
 :root {
-  --coolit-image-opacity: 0.48;
-  --coolit-surface-alpha: 84%;
-  --coolit-editor-alpha: 80%;
+  --coolit-image-opacity: 0.18;
 }

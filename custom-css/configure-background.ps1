@@ -6,7 +6,8 @@ $ErrorActionPreference = "Stop"
 
 $imagePath = Join-Path $PSScriptRoot "..\backgrounds\kaeya.webp"
 $imagePath = (Resolve-Path -LiteralPath $imagePath).Path
-$imageUri = ([System.Uri]::new($imagePath)).AbsoluteUri
+# Inline the image: VS Code blocks file:// images inside the workbench.
+$imageUri = "data:image/webp;base64," + [Convert]::ToBase64String([IO.File]::ReadAllBytes($imagePath))
 
 $outputPath = Join-Path $PSScriptRoot "kaeya-local-path.css"
 $css = @"
@@ -16,7 +17,7 @@ $css = @"
 }
 "@
 
-Set-Content -LiteralPath $outputPath -Value $css -Encoding UTF8
+Set-Content -LiteralPath $outputPath -Value $css -Encoding ASCII
 
 $sharedCss = ([System.Uri]::new((Resolve-Path (Join-Path $PSScriptRoot "kaeya-background.css")).Path)).AbsoluteUri
 $localCss = ([System.Uri]::new((Resolve-Path $outputPath).Path)).AbsoluteUri
